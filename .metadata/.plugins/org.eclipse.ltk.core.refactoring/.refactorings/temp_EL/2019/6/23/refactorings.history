@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;temp_EL/WebContent/EL&apos; to &apos;el&apos;" description="Rename resource &apos;EL&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="WebContent/EL" name="el" stamp="1559627207711" updateReferences="true"/>
+</session>

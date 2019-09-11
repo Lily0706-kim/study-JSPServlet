@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 클래스의 import 역할 mybatismapper.dtd에 있는 형식을 사용하겠다-->
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+	
+<!-- java.sql.Date로 Type을 설정하면 출력형식이 yyyy-mm-dd로 출력
+	 java.util.Date로 Type을 설정하면 외국날짜 형식으로 출력된다
+	 그래서 java.sql.Date로 설정해서 값을 받아온 후 java.util.Date로 변환해서 사용함 -->
+
+<mapper namespace = "spms.dao.ProjectDao">
+	<resultMap type = "project" id = "projectResultMap">
+		<id column = "PNO" property = "no"/>
+		<result column = "PNAME" property = "title"/>
+		<result column = "CONTENT" property = "content"/>
+		<result column = "STA_DATE" property = "startDate" javaType = "java.sql.Date"/>
+		<result column = "END_DATE" property = "endDate" javaType = "java.sql.Date"/>
+		<result column = "STATE" property = "state"/>
+		<result column = "CRE_DATE" property = "createdDate" javaType = "java.sql.Date"/>
+		<result column = "TAGS" property = "tags"/>
+	</resultMap>
+	
+	<select id = "selectList" resultMap = "projectResultMap">
+		select PNO, PNAME, STA_DATE, END_DATE, STATE, CRE_DATE, TAGS
+		from PROJECTS
+		order by PNO desc
+	</select>
+	
+	<!-- project => spms.vo.Project의 별명
+		 title, content ... 은 프로퍼티
+		 프로퍼티란 ? getter와 setter에서 get, set만 제외한 이름
+		 		  title => getTitle()에서 get을 제외한 이름
+		 		  content => getContent()에서 get을 제외하고 소문자로 변경 이름 -->
+	<insert id = "insert" parameterType = "project">
+		insert into PROJECTS(PNAME, CONTENT, STA_DATE, END_DATE, STATE, CRE_DATE, TAGS)
+		values (#{title}, #{content}, #{startDate}, #{endDate}, 0, now(), #{tags})
+	</insert>
+	
+	<select id = "selectOne" parameterType = "int" resultMap = "projectResultMap">
+		select PNO, PNAME, CONTENT, STA_DATE, END_DATE, STATE, CRE_DATE, TAGS
+		from PROJECTS
+		where PNO = #{value}
+	</select>
+	
+	<update id = "update" parameterType = "project">
+		update PROJECTS set
+			PNAME = #{title},
+			CONTENT = #{content},
+			STA_DATE = #{startDate},
+			END_DATE = #{endDate},
+			STATE = #{state},
+			TAGS = #{tags}
+		where PNO = #{no}
+	</update>
+	
+	<delete id = "delete" parameterType = "int">
+		delete from PROJECTS
+		where PNO = #{value}
+	</delete>
+</mapper>
